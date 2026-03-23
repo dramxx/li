@@ -1,0 +1,16 @@
+[package]
+name = "li"
+version = "0.1.0"
+edition = "2021"
+description = "Symlink manager CLI"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+toml = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5"
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = ["Win32_Storage_FileSystem", "Win32_Foundation"] }
